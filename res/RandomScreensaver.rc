@@ -1,0 +1,103 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// RandomScreensaver - Copyright (C) 2026 Markus Debus
+//
+// RandomScreensaver.rc - Icon, manifest, screensaver name, settings dialog
+// and version information.
+
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+#include "version.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP ICON "RandomScreensaver.ico"
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "RandomScreensaver.manifest"
+
+// Name shown in the Windows "Screen Saver Settings" drop-down list.
+STRINGTABLE
+BEGIN
+    IDS_DESCRIPTION "RandomScreensaver"
+END
+
+// ---------------------------------------------------------------------------
+// Settings dialog (opened via "Settings..." in the Windows screen saver dialog)
+// ---------------------------------------------------------------------------
+// The texts are replaced at run time by those of the selected language (see
+// ApplyLanguage in src/ConfigDialog.cpp and src/lang_*.inc). The widths fit all languages.
+IDD_CONFIG DIALOGEX 0, 0, 404, 310
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "FixSomeBits RandomScreensaver - Settings"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Screensavers included in the random selection (uncheck to exclude):",
+                    IDC_INTRO, 7, 7, 390, 10
+    CONTROL         "", IDC_LIST, "SysListView32",
+                    LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP,
+                    7, 19, 288, 130
+    PUSHBUTTON      "Select all",   IDC_SELECT_ALL,        303, 19, 94, 14
+    PUSHBUTTON      "Select none",  IDC_SELECT_NONE,       303, 37, 94, 14
+    // The title of this group is the name of the screensaver selected in the list.
+    GROUPBOX        "", IDC_GRP_SELECTED, 303, 58, 94, 50
+    PUSHBUTTON      "Preview",      IDC_PREVIEW_SELECTED,  309, 70, 82, 14
+    PUSHBUTTON      "Settings...",  IDC_SETTINGS_SELECTED, 309, 88, 82, 14
+    PUSHBUTTON      "Test random",  IDC_TEST_RANDOM,       303, 135, 94, 14
+    LTEXT           "", IDC_COUNT, 7, 153, 390, 10
+
+    GROUPBOX        "Options", IDC_GRP_OPTIONS, 7, 167, 390, 70
+    CONTROL         "Switch to another screensaver every", IDC_ROTATE, "Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP, 15, 180, 200, 10
+    EDITTEXT        IDC_ROTATE_MINUTES, 217, 178, 34, 12, ES_NUMBER | ES_RIGHT
+    CONTROL         "", IDC_ROTATE_SPIN, "msctls_updown32",
+                    UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_SETBUDDYINT | UDS_ARROWKEYS | UDS_NOTHOUSANDS,
+                    251, 178, 10, 12
+    LTEXT           "minutes", IDC_ROTATE_LABEL, 256, 180, 60, 10
+    CONTROL         "Avoid showing the same screensaver twice in a row", IDC_AVOID_REPEAT, "Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP, 15, 194, 375, 10
+    CONTROL         "Show a live preview of a random screensaver in the Windows dialog", IDC_LIVE_PREVIEW, "Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP, 15, 208, 375, 10
+    CONTROL         "Hide the desktop behind transparent screensavers (e.g. Bubbles)", IDC_HIDE_DESKTOP, "Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP, 15, 222, 375, 10
+
+    GROUPBOX        "Language", IDC_GRP_LANGUAGE, 7, 241, 390, 30
+    COMBOBOX        IDC_LANGUAGE, 14, 252, 376, 220, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "", IDC_VERSION, 7, 280, 262, 10
+    CONTROL         "<a href=""https://github.com/fixsomebits/RandomScreensaver"">github.com/fixsomebits/RandomScreensaver</a>  -  <a href=""https://www.fixsomebits.net"">www.fixsomebits.net</a>",
+                    IDC_LINKS, "SysLink", WS_TABSTOP, 7, 292, 262, 10
+    DEFPUSHBUTTON   "OK",     IDOK,     273, 289, 60, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 337, 289, 60, 14
+END
+
+// ---------------------------------------------------------------------------
+// Version information (file version == product version, see version.h)
+// ---------------------------------------------------------------------------
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    FSBRS_VERSION_NUMBERS
+ PRODUCTVERSION FSBRS_VERSION_NUMBERS
+ FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+ FILEFLAGS      0x0L
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "fixsomebits"
+            VALUE "FileDescription",  "FixSomeBits RandomScreensaver - Starts a random installed screensaver"
+            VALUE "FileVersion",      FSBRS_VERSION_STRING
+            VALUE "InternalName",     "RandomScreensaver"
+            VALUE "LegalCopyright",   FSBRS_COPYRIGHT_STRING
+            VALUE "OriginalFilename", "RandomScreensaver.scr"
+            VALUE "ProductName",      "FixSomeBits RandomScreensaver"
+            VALUE "ProductVersion",   FSBRS_VERSION_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
